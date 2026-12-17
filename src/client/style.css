@@ -1,0 +1,16 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+form { display: grid; gap: .5rem; margin: 1rem 0; }
+input, textarea, select, button { font: inherit; padding: .5rem; }
+.list { list-style: none; padding: 0; }
+.list li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid #8884; }
+.list li p { flex-basis: 100%; margin: 0; }
+.link { background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+.badge { font-size: .75rem; padding: .1rem .5rem; border-radius: 99px; background: #8883; }
+.role-admin { background: #b4530955; }
+.error { color: #c00; }
+.body { white-space: pre-wrap; }
+.who { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.notice { padding: .5rem .75rem; border-radius: .5rem; background: #b4530922; }

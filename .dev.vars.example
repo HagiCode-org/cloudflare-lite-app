@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development. Never set DEV_MODE in production.
+DEV_MODE=true
+DEV_USER_EMAIL=admin@example.com
+ADMIN_EMAILS=admin@example.com

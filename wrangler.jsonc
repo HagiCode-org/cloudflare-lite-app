@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cloudflare-lite-app",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": [{ "pattern": "tickets.hagicode.com", "custom_domain": true }],
+  "assets": {
+    // Only /api/* runs the Worker first; every other path is served as a static asset (free and unmetered).
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cloudflare-lite-app",
+      // The production D1 database (created 2026-12-17). Local dev ignores the id.
+      "database_id": "1822eaaa-5a3b-42c4-84e3-e57669e67fee",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Zero Trust team domain, e.g. "<team>.cloudflareaccess.com". Empty until Access is set up.
+    "ACCESS_TEAM_DOMAIN": "newbe36524.cloudflareaccess.com",
+    // Audience tag of the Access application. Empty until the application is created.
+    "ACCESS_AUD": "af3b7df761dd7cc4978e3363214e2855a6372362c7775778280b6c33c7e45279",
+    // ADMIN_EMAILS (comma-separated e-mail addresses that get the admin role) is a secret, not a var:
+    // it is set at deploy time so personal addresses stay out of this public repository.
+  }
+}
